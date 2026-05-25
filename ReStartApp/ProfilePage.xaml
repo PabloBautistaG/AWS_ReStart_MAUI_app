@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReStartApp.ProfilePage"
+             Title="Perfil"
+             BackgroundColor="#FDF8F3">
+    <ScrollView>
+        <VerticalStackLayout>
+            <Label
+                Text="Operaciones Rapidas"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="{StaticResource Primary}" />
+
+            <Border
+                HeightRequest="80"
+                Padding="16,0"
+                BackgroundColor="{StaticResource Primary}"
+                StrokeThickness="0">    
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnRegistrarVentaTapped" />
+                </Border.GestureRecognizers>
+
+                <HorizontalStackLayout
+                    Spacing="16"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                    <Image
+                        Source="add_shopping_cart.png"
+                        WidthRequest="32"
+                        HeightRequest="32"
+                        Aspect="AspectFit"
+                        VerticalOptions="Center" />
+
+                    <Label
+                        Text="Registrar Venta"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource OnPrimary}"
+                        VerticalOptions="Center" />
+
+                </HorizontalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

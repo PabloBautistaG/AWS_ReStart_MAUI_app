@@ -1,0 +1,395 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+x:Class="ReStartApp.MainPage"
+xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+Shell.NavBarIsVisible="False"
+xmlns:local="clr-namespace:ReStartApp"
+BackgroundColor="#FDF8F3">
+
+    <ScrollView>
+        <VerticalStackLayout 
+            Padding="16,20"
+            Spacing="16">
+
+            <CarouselView
+                HeightRequest="170"
+                PeekAreaInsets="24"
+                IndicatorView="{x:Reference dashboardIndicators}">
+
+                <CarouselView.ItemsSource>
+                        <x:Array Type="{x:Type local:DashboardCard}">
+
+                            <local:DashboardCard
+                                Title="Ventas esperadas"
+                                Icon="trend_up.png"
+                                Description="El día de hoy se esperan más clientes que el día anterior"
+                                IconBackgroundColor="#CCEAD6" />
+
+                            <local:DashboardCard
+                                Title="Inventario"
+                                Description="Deberias de comprar más Refresco Coca-Cola, tienes menos de 5 unidades en tu inventario"
+                                Icon="comment.png"
+                                IconBackgroundColor="{StaticResource OutlineVariant}" />
+
+                        </x:Array>
+                    </CarouselView.ItemsSource>
+
+                    <CarouselView.ItemTemplate>
+                        <DataTemplate x:DataType="local:DashboardCard">
+
+                            <Border
+                                Margin="8,0"
+                                HeightRequest="160"
+                                Padding="16"
+                                BackgroundColor="{StaticResource SurfaceContainerLowest}"
+                                Stroke="{StaticResource OutlineVariant}"
+                                StrokeThickness="1">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="12" />
+                                </Border.StrokeShape>
+
+                                <Grid RowDefinitions="Auto,*,Auto">
+
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label
+                                            Text="{Binding Title}"
+                                            FontSize="18"
+                                            FontAttributes="Bold"
+                                            TextColor="{StaticResource OnSurfaceVariant}" />
+
+                                        <Border
+                                            Grid.Column="1"
+                                            WidthRequest="40"
+                                            HeightRequest="40"
+                                            Padding="8"
+                                            BackgroundColor="{Binding IconBackgroundColor}">
+
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="8" />
+                                            </Border.StrokeShape>
+
+                                            <Image
+                                                Source="{Binding Icon}"
+                                                WidthRequest="24"
+                                                HeightRequest="24"
+                                                Aspect="AspectFit"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center" />
+                                        </Border>
+                                    </Grid>
+
+                                    <Label
+                                        Grid.Row="1"
+                                        Text="{Binding Description}"
+                                        FontSize="14"
+                                        TextColor="{Binding AccentColor}"
+                                        VerticalOptions="End" />
+
+                                </Grid>
+                            </Border>
+
+                        </DataTemplate>
+                    </CarouselView.ItemTemplate>
+                </CarouselView>
+
+            <IndicatorView
+                x:Name="dashboardIndicators"
+                IndicatorColor="{StaticResource OutlineVariant}"
+                SelectedIndicatorColor="{StaticResource Primary}"
+                HorizontalOptions="Center" />
+
+            <!-- Ventas de Hoy -->
+            <Border
+                HeightRequest="160"
+                Padding="16"
+                BackgroundColor="{StaticResource SurfaceContainerLowest}"
+                Stroke="{StaticResource OutlineVariant}"
+                StrokeThickness="1">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+
+                <Grid RowDefinitions="Auto,*,Auto">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            Text="VENTAS DE HOY"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource OnSurfaceVariant}" />
+
+                        <Border
+                            Grid.Column="1"
+                            WidthRequest="40"
+                            HeightRequest="40"
+                            Padding="8"
+                            BackgroundColor="{StaticResource PrimaryFixed}">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+
+
+                            <Image
+                                Source="trend_up.png"
+                                WidthRequest="24"
+                                HeightRequest="24"
+                                Aspect="AspectFit"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+
+                    <HorizontalStackLayout
+                        Grid.Row="1"
+                        Spacing="8"
+                        VerticalOptions="End">
+
+                        <Label
+                            Text="$4.250"
+                            FontSize="32"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Primary}" />
+                    </HorizontalStackLayout>
+
+                    <Border
+                        Grid.Row="2"
+                        HeightRequest="8"
+                        BackgroundColor="{StaticResource SurfaceContainerHigh}">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="999" />
+                        </Border.StrokeShape>
+
+                        <Grid>
+                            <BoxView
+                                Color="{StaticResource Primary}"
+                                WidthRequest="260"
+                                HorizontalOptions="Start" />
+                        </Grid>
+                    </Border>
+
+                </Grid>
+            </Border>
+
+            <!-- Gastos -->
+            <Border
+                HeightRequest="160"
+                Padding="16"
+                BackgroundColor="{StaticResource SurfaceContainerLowest}"
+                Stroke="{StaticResource OutlineVariant}"
+                StrokeThickness="1">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+
+                <Grid RowDefinitions="Auto,*,Auto">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            Text="GASTOS"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource OnSurfaceVariant}" />
+
+                        <Border
+                            Grid.Column="1"
+                            WidthRequest="40"
+                            HeightRequest="40"
+                            Padding="8"
+                            BackgroundColor="{StaticResource SecondaryFixed}">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+
+                            <Image
+                                Source="trend_dow.png"
+                                WidthRequest="24"
+                                HeightRequest="24"
+                                Aspect="AspectFit"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+
+                    <HorizontalStackLayout
+                        Grid.Row="1"
+                        Spacing="8"
+                        VerticalOptions="End">
+
+                        <Label
+                            Text="$1.120"
+                            FontSize="32"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Secondary}" />
+                    </HorizontalStackLayout>
+
+                    <Border
+                        Grid.Row="2"
+                        HeightRequest="8"
+                        BackgroundColor="{StaticResource SurfaceContainerHigh}">    
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="999" />
+                        </Border.StrokeShape>
+
+                        <Grid>
+                            <BoxView
+                                Color="{StaticResource Secondary}"
+                                WidthRequest="105"
+                                HorizontalOptions="Start" />
+                        </Grid>
+                    </Border>
+
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout Spacing="16">
+
+                <Label
+                    Text="Mas Vendidos"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource Primary}" />
+
+                <!-- Item 1 -->
+                <Border
+                    MinimumHeightRequest="72"
+                    Padding="16,8"
+                    BackgroundColor="{StaticResource SurfaceContainerLowest}"
+                    Stroke="{StaticResource OutlineVariant}"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="24">
+
+                        <Border
+                            WidthRequest="48"
+                            HeightRequest="48"
+                            BackgroundColor="{StaticResource SurfaceContainerHigh}"
+                            VerticalOptions="Center">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="999" />
+                            </Border.StrokeShape>
+
+                            <Image
+                                Source="huevos.png"
+                                WidthRequest="24"
+                                HeightRequest="24"
+                                Aspect="AspectFit"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
+                        </Border>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="2"
+                            VerticalOptions="Center">
+
+                            <Label
+                                Text="Huevo (kg)"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource OnSurface}" />
+
+                            <Label
+                                Text="25 ventas esta semana"
+                                FontSize="14"
+                                TextColor="{StaticResource OnSurfaceVariant}" />
+                        </VerticalStackLayout>
+
+                        <HorizontalStackLayout
+                            Grid.Column="2"
+                            Spacing="8"
+                            VerticalOptions="Center">
+
+                            <Label
+                                Text="›"
+                                FontSize="28"
+                                TextColor="{StaticResource Outline}"
+                                VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                    </Grid>
+                </Border>
+
+                <!-- Item 2 -->
+                <Border
+                    MinimumHeightRequest="72"
+                    Padding="16,8"
+                    BackgroundColor="{StaticResource SurfaceContainerLowest}"
+                    Stroke="{StaticResource OutlineVariant}"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="24">
+
+                        <Border
+                            WidthRequest="48"
+                            HeightRequest="48"
+                            BackgroundColor="{StaticResource SurfaceContainerHigh}"
+                            VerticalOptions="Center">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="999" />
+                            </Border.StrokeShape>
+
+                            <Image
+                                Source="pan.png"
+                                WidthRequest="24"
+                                HeightRequest="24"
+                                Aspect="AspectFit"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
+                        </Border>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="2"
+                            VerticalOptions="Center">
+
+                            <Label
+                                Text="Pan Bimbo"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource OnSurface}" />
+
+                            <Label
+                                Text="14 ventas esta semana"
+                                FontSize="14"
+                                TextColor="{StaticResource OnSurfaceVariant}" />
+                        </VerticalStackLayout>
+
+                        <HorizontalStackLayout
+                            Grid.Column="2"
+                            Spacing="8"
+                            VerticalOptions="Center">
+
+                            <Label
+                                Text="›"
+                                FontSize="28"
+                                TextColor="{StaticResource Outline}"
+                                VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                    </Grid>
+                </Border>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
