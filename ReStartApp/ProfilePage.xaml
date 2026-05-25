@@ -3,17 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReStartApp.ProfilePage"
              Title="Perfil"
-             BackgroundColor="#FDF8F3">
+             BackgroundColor="#FFFFFF">
     <ScrollView>
-        <VerticalStackLayout>
-            <Label
-                Text="Operaciones Rapidas"
-                FontSize="20"
-                FontAttributes="Bold"
-                TextColor="{StaticResource Primary}" />
+        <VerticalStackLayout
+            Padding="16,20"
+            Spacing="16">
 
             <Border
-                HeightRequest="80"
+                HeightRequest="70"
                 Padding="16,0"
                 BackgroundColor="{StaticResource Primary}"
                 StrokeThickness="0">    
@@ -32,7 +29,7 @@
                     VerticalOptions="Center">
 
                     <Image
-                        Source="add_shopping_cart.png"
+                        Source="cart_white.png"
                         WidthRequest="32"
                         HeightRequest="32"
                         Aspect="AspectFit"
@@ -47,6 +44,204 @@
 
                 </HorizontalStackLayout>
             </Border>
+
+            <Grid 
+                ColumnDefinitions="*,Auto">
+                <Label
+                    Text="Mis Productos"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource Primary}"
+                    VerticalOptions="End" />
+
+                <Label
+                    Grid.Column="1"
+                    Text="2 productos"
+                    FontSize="14"
+                    TextColor="{StaticResource OnSurfaceVariant}"
+                    VerticalOptions="End" />
+            </Grid>
+
+            <VerticalStackLayout Spacing="24">
+
+                <!-- Product Card 1 -->
+                <Border
+                    HeightRequest="120"
+                    Padding="10"
+                    BackgroundColor="{StaticResource SurfaceContainerLowest}"
+                    Stroke="{StaticResource OutlineVariant}"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+
+                    <Grid ColumnDefinitions="96,*,Auto" ColumnSpacing="24">
+
+                        <Border
+                            Grid.Column="0"
+                            WidthRequest="96"
+                            HeightRequest="96"
+                            Padding="8"
+                            BackgroundColor="{StaticResource SurfaceContainerHigh}">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+
+                            <Image
+                                Source="huevos.png"
+                                WidthRequest="72"
+                                HeightRequest="72"
+                                Aspect="AspectFill"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+
+                                <Image.Clip>
+                                    <RoundRectangleGeometry
+                                        Rect="0,0,72,72"
+                                        CornerRadius="8" />
+                                </Image.Clip>
+
+                            </Image>
+                        </Border>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="4"
+                            VerticalOptions="Center">
+
+                            <Label
+                                Text="Huevos (kg)"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource OnSurface}"
+                                LineBreakMode="TailTruncation" />
+
+                            <Label
+                                Text="$38.00"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource Primary}" />
+                        </VerticalStackLayout>
+
+                        <Label
+                            Grid.Column="2"
+                            Text="›"
+                            FontSize="30"
+                            TextColor="{StaticResource Outline}"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+                </Border>
+
+                <!-- Product Card 2 -->
+                <Border
+                    HeightRequest="120"
+                    Padding="10"
+                    BackgroundColor="{StaticResource SurfaceContainerLowest}"
+                    Stroke="{StaticResource OutlineVariant}"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+
+                    <Grid ColumnDefinitions="96,*,Auto" ColumnSpacing="24">
+
+                        <Border
+                            Grid.Column="0"
+                            WidthRequest="96"
+                            HeightRequest="96"
+                            Padding="8"
+                            BackgroundColor="{StaticResource SurfaceContainerHigh}">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+
+                            <Image
+                                Source="pan.png"
+                                WidthRequest="72"
+                                HeightRequest="72"
+                                Aspect="AspectFill"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+
+                                <Image.Clip>
+                                    <RoundRectangleGeometry
+                                        Rect="0,0,72,72"
+                                        CornerRadius="8" />
+                                </Image.Clip>
+
+                            </Image>
+                        </Border>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="4"
+                            VerticalOptions="Center">
+
+                            <Label
+                                Text="Pan Bimbo"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource OnSurface}"
+                                LineBreakMode="TailTruncation" />
+
+                            <Label
+                                Text="$48.00"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource Primary}" />
+                        </VerticalStackLayout>
+
+                        <Label
+                            Grid.Column="2"
+                            Text="›"
+                            FontSize="30"
+                            TextColor="{StaticResource Outline}"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+                </Border>
+
+                <Border
+                    HeightRequest="60"
+                    Padding="16,0"
+                    BackgroundColor="{StaticResource Secondary}"
+                    StrokeThickness="0">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRegistrarProductoTapped" />
+                    </Border.GestureRecognizers>
+
+                    <HorizontalStackLayout
+                        Spacing="16"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+
+                        <Image
+                            Source="plus_white.png"
+                            WidthRequest="32"
+                            HeightRequest="32"
+                            Aspect="AspectFit"
+                            VerticalOptions="Center" />
+
+                        <Label
+                            Text="Añadir producto"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource OnPrimary}"
+                            VerticalOptions="Center" />
+
+                    </HorizontalStackLayout>
+                </Border>
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

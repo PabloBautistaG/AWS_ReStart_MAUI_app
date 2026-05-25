@@ -8,6 +8,11 @@ public partial class ProfilePage : ContentPage
 	}
     private async void OnRegistrarVentaTapped(object sender, TappedEventArgs e)
     {
-        await DisplayAlertAsync("Registrar Venta", "Abrir pantalla para registrar venta.", "OK");
+        await DisplayAlertAsync("Registrar Venta", "Formulario para registrar venta.", "OK");
+    }
+
+    private async void OnRegistrarProductoTapped(object sender, TappedEventArgs e)
+    {
+        await DisplayAlertAsync("Registrar producto", "Formulario para añadir producto", "OK");
     }
 }

@@ -6,7 +6,11 @@
     xmlns:local="clr-namespace:ReStartApp"
     Title="ReStartApp"
     FlyoutBehavior="Disabled"
-    Shell.NavBarIsVisible="False">
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarForegroundColor="{StaticResource Secondary}"
+    Shell.TabBarTitleColor="{StaticResource Secondary}"
+    Shell.TabBarUnselectedColor="{StaticResource Outline}"
+    Shell.TabBarBackgroundColor="{StaticResource SurfaceContainerLowest}">
 
     <TabBar>
         <ShellContent

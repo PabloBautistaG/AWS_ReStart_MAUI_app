@@ -6,7 +6,7 @@ xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
 Shell.NavBarIsVisible="False"
 xmlns:local="clr-namespace:ReStartApp"
-BackgroundColor="#FDF8F3">
+BackgroundColor="#FFFFFF">
 
     <ScrollView>
         <VerticalStackLayout 
@@ -103,7 +103,7 @@ BackgroundColor="#FDF8F3">
 
             <!-- Ventas de Hoy -->
             <Border
-                HeightRequest="160"
+                HeightRequest="140"
                 Padding="16"
                 BackgroundColor="{StaticResource SurfaceContainerLowest}"
                 Stroke="{StaticResource OutlineVariant}"
@@ -117,7 +117,7 @@ BackgroundColor="#FDF8F3">
 
                     <Grid ColumnDefinitions="*,Auto">
                         <Label
-                            Text="VENTAS DE HOY"
+                            Text="VENTAS"
                             FontSize="16"
                             FontAttributes="Bold"
                             TextColor="{StaticResource OnSurfaceVariant}" />
@@ -178,7 +178,7 @@ BackgroundColor="#FDF8F3">
 
             <!-- Gastos -->
             <Border
-                HeightRequest="160"
+                HeightRequest="140"
                 Padding="16"
                 BackgroundColor="{StaticResource SurfaceContainerLowest}"
                 Stroke="{StaticResource OutlineVariant}"
